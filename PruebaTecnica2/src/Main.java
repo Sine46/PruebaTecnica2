@@ -5,6 +5,10 @@ import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
+        //Definir dos constantes de fecha
+        LocalDate fechaInicio;
+        LocalDate fechaFin;
+
         List<Vuelo> listaVuelos = List.of(
                 new Vuelo(101, "H001-V", "Iberia", "Madrid", "New York",
                         LocalDate.of(2026, 5, 20), LocalDate.of(2026, 5, 21)),
@@ -28,10 +32,12 @@ public class Main {
                         LocalDate.of(2026, 7, 25), LocalDate.of(2026, 7, 25))
         );
 
-        System.out.println(listaVuelos);
+        //Imprimir los vuelos
+        System.out.printf("%-4s | %-7s | %-21s | %-13s | %-10s | %-10s | %-10s\n", "ID", "Nombre", "Aerolínea", "Origen", "Destino", "Salida", "Llegada");
+        System.out.println("-------------------------------------------------------------------------------------------");
+
+        for (Vuelo v : listaVuelos){
+            System.out.print(v);
+        }
     }
-
-
-
-
 }

@@ -1,6 +1,7 @@
 package entities;
 
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
 public class Vuelo {
     private int id;
@@ -22,25 +23,48 @@ public class Vuelo {
         this.fechaLlegada = fechaLlegada;
     }
 
-    //GETTER (solo se usa el de la fechaSalida, por eso es el unico que creo)
+    //GETTER
+
+
+    public String getNombreVuelo() {
+        return nombreVuelo;
+    }
+
+    public String getEmpresa() {
+        return empresa;
+    }
+
+    public String getLugarSalida() {
+        return lugarSalida;
+    }
+
+    public String getLugarLlegada() {
+        return lugarLlegada;
+    }
 
     public LocalDate getFechaSalida() {
         return fechaSalida;
     }
 
-    //ToString
+    public LocalDate getFechaLlegada() {
+        return fechaLlegada;
+    }
 
+    public int getId() {
+        return id;
+    }
+
+    //ToString
     @Override
     public String toString() {
-        return "Vuelo {" +
-                "\nid=" + id +
-                ", \nNombre Vuelo='" + nombreVuelo + '\'' +
-                ", \nEmpresa='" + empresa + '\'' +
-                ", \nLugar de Salida='" + lugarSalida + '\'' +
-                ", \nLugar de Llegada='" + lugarLlegada + '\'' +
-                ", \nFecha de Salida=" + fechaSalida +
-                ", \nFecha de Llegada=" + fechaLlegada +
-                "}\n"+
-                "-------------------------------\n";
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        return String.format("%-4s | %-7s | %-21s | %-13s | %-10s | %-10s | %-10s\n",
+                id,
+                nombreVuelo,
+                empresa,
+                lugarSalida,
+                lugarLlegada,
+                fechaSalida.format(formatter),
+                fechaLlegada.format(formatter));
     }
 }
