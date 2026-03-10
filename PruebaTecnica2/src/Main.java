@@ -9,6 +9,7 @@ public class Main {
         LocalDate fechaInicio;
         LocalDate fechaFin;
 
+        //Crear lista con vuelos de prueba
         List<Vuelo> listaVuelos = List.of(
                 new Vuelo(101, "H001-V", "Iberia", "Madrid", "New York",
                         LocalDate.of(2026, 5, 20), LocalDate.of(2026, 5, 21)),
